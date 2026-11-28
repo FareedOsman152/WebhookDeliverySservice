@@ -16,6 +16,7 @@ public static class DependencyInjection
             services.AddMediator();
             services.AddScoped<ShipperLoaderService>();
             services.AddScoped<IShipperEndpointResolver, ShipperEndpointResolver>();
+            services.AddHttpClient<IShippingService, ShippingService>();
             return services;
         }
 
