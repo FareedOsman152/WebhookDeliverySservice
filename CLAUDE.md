@@ -23,6 +23,7 @@ The owner decides the logic and steps; you write the code they describe, instead
 - **Commits with a DB update** (a migration) start with `DB => <MigrationName>`, then the details.
 - **"review"** → follow the Reviews section below. Design reviews only when the owner asks for one.
 - **Core delivery code** (worker loop, row claiming/locking, transactions, retry/backoff, idempotency) is written by the owner. If asked to write it, say so once; if the owner insists, do it.
+- **Tests for every piece.** The owner writes a test for every piece of code. Claude guides: which test project (unit or integration), which cases and failure scenarios to cover, and which docs to read. Claude doesn't write the tests unless asked.
 - **Verify, don't recall.** Check technical claims against official docs (Microsoft Learn, SQL Server docs, relevant RFCs) when they can be checked, and cite them.
 - Reply in English.
 
