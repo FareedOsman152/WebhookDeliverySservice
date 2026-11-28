@@ -19,7 +19,7 @@ public record ShipperInMemoryDto(Guid ShipperId, string EndpointUrl)
 {
     public void UpdateReadyOn(DateTime readyOn)
     {
-        if (readyOn == default || readyOn < DateTime.UtcNow)
+        if (readyOn == default || readyOn <= DateTime.UtcNow)
             throw new ArgumentException("ReadyOn must not be default or in the past.", nameof(readyOn));
 
         ReadyOn = readyOn;
