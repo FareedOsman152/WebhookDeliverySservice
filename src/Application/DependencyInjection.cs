@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Application.MediatorConfiguration;
+using Application.Shippers;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +14,7 @@ public static class DependencyInjection
         public IServiceCollection AddApplication()
         {
             services.AddMediator();
+            services.AddScoped<ShipperLoaderService>();
             return services;
         }
 

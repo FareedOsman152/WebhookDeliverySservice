@@ -1,4 +1,5 @@
 using Api.ErrorHandling;
+using Api.HostedServices;
 
 namespace Api;
 
@@ -12,7 +13,8 @@ public static class DependencyInjection
             .AddSwaggerGen()
             .AddProblemDetails()    
             .AddExceptionHandler<FluentValidationExceptionHandler>()
-            .AddExceptionHandler<GlobalExceptionHandler>();
+            .AddExceptionHandler<GlobalExceptionHandler>()
+            .AddHostedService<ShippersLoaderHostedService>();
         
         return services;
     }
