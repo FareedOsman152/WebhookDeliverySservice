@@ -1,4 +1,5 @@
 using Domain.Order.Enums;
+using Domain.Shippers;
 using Domain.ShippingContracts;
 using Shared;
 
@@ -12,21 +13,23 @@ public sealed class MarketplaceOrder: AuditableEntity
         string marketplaceOrderId,
         string orderDetails,
         string shippingDetails,
-        Guid shippingContractId)
+        Guid shippingContractId,
+        Guid shipperId)
     {
         MarketplaceOrderId = marketplaceOrderId;
         OrderDetails = orderDetails;
         ShippingDetails = shippingDetails;
         ShippingContractId = shippingContractId;
+        ShipperId = shipperId;
         Status = OrderStatus.ReadyToShipping;
         ShippingAttempts = 0;
         _events = [];
     }
     
-    public static MarketplaceOrder CreateNewOrder(string marketplaceOrderId, string orderDetails, string shippingDetails, Guid shippingContractId)
+    public static MarketplaceOrder CreateNewOrder(string marketplaceOrderId, string orderDetails, string shippingDetails, Guid shippingContractId,  Guid shipperId)
     {
         BlankCheckExtensions.ThrowIfAnyBlank(marketplaceOrderId, orderDetails, shippingDetails);
-        var newOrder =  new MarketplaceOrder(marketplaceOrderId, orderDetails, shippingDetails, shippingContractId);
+        var newOrder =  new MarketplaceOrder(marketplaceOrderId, orderDetails, shippingDetails, shippingContractId, shipperId);
         newOrder._events.Add(new OrderEvent(newOrder.Id, OrderEventType.MarketplaceSentNewOrder, null, OrderStatus.ReadyToShipping));
         
         return newOrder;
@@ -53,6 +56,9 @@ public sealed class MarketplaceOrder: AuditableEntity
     // in the contract we have the marketplace and shipper ids
     public Guid ShippingContractId { get; private set; } // within which shipping contract?
     public ShippingContract ShippingContract { get; private set; }
+    
+    public Guid ShipperId { get; private set; } 
+    public Shipper Shipper { get; private set; }
 
     public const int MaxShippingAttempts = 10;
     public int ShippingAttempts { get; private set; }

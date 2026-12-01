@@ -104,6 +104,9 @@ namespace Persistence.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid>("ShipperId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("ShippingAttempts")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -123,10 +126,12 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ShippingContractId");
+                    b.HasIndex("ShipperId");
 
                     b.HasIndex("MarketplaceOrderId", "ShippingContractId")
                         .IsUnique();
+
+                    b.HasIndex("ShippingContractId", "ShipperId");
 
                     b.ToTable("marketplaceOrders", null, t =>
                         {
@@ -257,11 +262,20 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Order.MarketplaceOrder", b =>
                 {
-                    b.HasOne("Domain.ShippingContracts.ShippingContract", "ShippingContract")
-                        .WithMany("Orders")
-                        .HasForeignKey("ShippingContractId")
+                    b.HasOne("Domain.Shippers.Shipper", "Shipper")
+                        .WithMany()
+                        .HasForeignKey("ShipperId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("Domain.ShippingContracts.ShippingContract", "ShippingContract")
+                        .WithMany("Orders")
+                        .HasForeignKey("ShippingContractId", "ShipperId")
+                        .HasPrincipalKey("Id", "ShipperId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Shipper");
 
                     b.Navigation("ShippingContract");
                 });

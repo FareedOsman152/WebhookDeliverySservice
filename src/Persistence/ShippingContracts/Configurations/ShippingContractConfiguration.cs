@@ -10,6 +10,7 @@ public class ShippingContractConfiguration: IEntityTypeConfiguration<ShippingCon
     {
         b.ToTable("shippingContracts");
         b.Property(e => e.Id).ValueGeneratedNever();
+        b.HasAlternateKey(e => new { e.Id, e.ShipperId });
         
         b.Property(e => e.Status).HasConversion(toDb => toDb.Value, frmDb => ShippingContractStatus.FromValue(frmDb)).HasMaxLength(50);  
         

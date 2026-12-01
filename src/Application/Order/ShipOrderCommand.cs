@@ -20,7 +20,7 @@ public class ShipOrderHandler(IMarketplaceOrderRepository ordersRepo, IShippingC
 
         try
         {
-            await ordersRepo.Add(MarketplaceOrder.CreateNewOrder(command.MarketplaceOrderId, command.OrderDetails, command.ShippingDetails, contract.Id), ct);
+            await ordersRepo.Add(MarketplaceOrder.CreateNewOrder(command.MarketplaceOrderId, command.OrderDetails, command.ShippingDetails, contract.Id, contract.ShipperId), ct);
         }
         catch (DuplicateOrderException)
         {

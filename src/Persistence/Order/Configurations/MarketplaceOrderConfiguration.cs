@@ -22,7 +22,8 @@ internal class MarketplaceOrderEventConfiguration: IEntityTypeConfiguration<Mark
         b.HasIndex(e => new{ e.MarketplaceOrderId, e.ShippingContractId }).IsUnique();
         
         b.Property(e => e.MarketplaceOrderId).HasMaxLength(50);
-        b.HasOne(e => e.ShippingContract).WithMany(e => e.Orders).HasForeignKey(e => e.ShippingContractId).IsRequired().OnDelete(DeleteBehavior.Restrict);
+        b.HasOne(e => e.ShippingContract).WithMany(e => e.Orders).HasForeignKey(e => new { e.ShippingContractId, e.ShipperId }).HasPrincipalKey(c => new { c.Id, c.ShipperId }).IsRequired().OnDelete(DeleteBehavior.Restrict);
+        b.HasOne(e => e.Shipper).WithMany().HasForeignKey(e => e.ShipperId).IsRequired().OnDelete(DeleteBehavior.Restrict);
         b.HasMany(e => e.Events).WithOne(e => e.Order).HasForeignKey(e => e.OrderId).IsRequired().OnDelete(DeleteBehavior.Restrict);
     }
 }
