@@ -17,6 +17,14 @@ public static class ShippersInMemoryStore
     private static readonly IReadOnlyDictionary<Guid, ShipperInMemoryDto> ShippersDictionary = Shippers;
     public static IReadOnlyDictionary<Guid, ShipperInMemoryDto>  GetShippers() => ShippersDictionary;
 
+    public static bool IsDown(Guid id)
+    {
+        if (!ShippersInMemoryStore.GetShippers().TryGetValue(id, out var shipper))
+            return false;
+        
+        return shipper.ReadyOn <= DateTime.UtcNow;
+    }
+
     public static void AddShippers(List<ShipperInMemoryDto> shippers)
     {
         if (!Shippers.IsEmpty)
