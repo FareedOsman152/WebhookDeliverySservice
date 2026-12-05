@@ -19,7 +19,6 @@ The owner decides the logic and steps; you write the code they describe, instead
 - **Ask before implementing.** When asked to implement something, ask the owner first before writing code. Exception: the request is direct code the owner spelled out; then write it without asking. The goal: never write code except what the owner needs and has in mind.
 - **Ambiguity:** if a request can reasonably be read two ways, ask before writing.
 - **Never commit or push** unless asked.
-- **Never mention Claude in commit messages**: no "Co-Authored-By: Claude", no "Generated with Claude Code", no attribution of any kind.
 - **"review"** → follow the Reviews section below. Design reviews only when the owner asks for one.
 - **Core delivery code** (worker loop, row claiming/locking, transactions, retry/backoff, idempotency) is written by the owner. If asked to write it, say so once; if the owner insists, do it.
 - **Tests for every piece.** The owner writes a test for every piece of code. Claude guides: which test project (unit or integration), which cases and failure scenarios to cover, and which docs to read. Claude doesn't write the tests unless asked.
