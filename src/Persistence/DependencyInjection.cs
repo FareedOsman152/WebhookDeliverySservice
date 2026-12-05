@@ -24,6 +24,8 @@ public static class DependencyInjection
             sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null);
         }));
 
+        services.AddSingleton<ISqlConnectionFactory>(new SqlConnectionFactory(connectionString!));
+
         services.AddScoped<IMarketplaceOrderRepository, MarketplaceOrderRepository>();
         services.AddScoped<IMarketplaceRepository, MarketplaceRepository>();
         services.AddScoped<IShipperRepository, ShipperRepository>();
